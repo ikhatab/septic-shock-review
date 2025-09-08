@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Septic Shock: A Comprehensive Review</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --text: #333;
+            --background: #f8f9fa;
+            --sidebar-bg: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-areas:
+                "header"
+                "nav"
+                "main"
+                "footer";
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        header {
+            grid-area: header;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 5px solid var(--accent);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav-container {
+            grid-area: nav;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .toc-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        main {
+            grid-area: main;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 992px) {
+            body {
+                grid-template-columns: 1fr 300px;
+                grid-template-areas:
+                    "header header"
+                    "nav nav"
+                    "main sidebar"
+                    "footer footer";
+            }
+            
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .card {
+            border-left: 4px solid var(--secondary);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            background-color: var(--light);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-item {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--secondary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        aside {
+            grid-area: sidebar;
+            background-color: var(--sidebar-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        aside h3 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .key-points {
+            list-style-type: none;
+        }
+
+        .key-points li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .key-points li::before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            font-size: 1.2rem;
+        }
+
+        .reference-list {
+            list-style-type: none;
+            counter-reset: ref-counter;
+        }
+
+        .reference-list li {
+            margin-bottom: 1rem;
+            padding-left: 2.5rem;
+            position: relative;
+            text-indent: -2.5rem;
+        }
+
+        .reference-list li::before {
+            counter-increment: ref-counter;
+            content: "[" counter(ref-counter) "]";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .figure {
+            background-color: #eee;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin: 1.5rem 0;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+        }
+
+        .figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .figure figcaption {
+            font-style: italic;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .template-note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        footer {
+            grid-area: footer;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        @media screen and (max-width: 768px) {
+            .toc-toggle {
+                display: block;
+            }
+
+            nav {
+                flex-direction: column;
+                display: none;
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            nav a {
+                margin: 0.25rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <div class="container">
+            <h1>Septic Shock: A Comprehensive Review</h1>
+            <p>Evidence-Based Management for Critical Care Professionals</p>
+            <p><em>Created by Clinical Educators for Educational Purposes</em></p>
+            <p><em>Last updated: May 2024</em></p>
+        </div>
+    </header>
+
+    <div class="nav-container">
+        <div class="container">
+            <button class="toc-toggle" aria-expanded="false" aria-controls="main-nav">
+                <i class="fas fa-bars"></i> Menu
+            </button>
+            <nav id="main-nav">
+                <a href="#abstract">Abstract</a>
+                <a href="#introduction">Introduction</a>
+                <a href="#definitions">Definitions</a>
+                <a href="#epidemiology">Epidemiology</a>
+                <a href="#pathophysiology">Pathophysiology</a>
+                <a href="#diagnosis">Diagnosis</a>
+                <a href="#management">Management</a>
+                <a href="#outcomes">Outcomes</a>
+                <a href="#references">References</a>
+            </nav>
+        </div>
+    </div>
+
+    <main id="main-content">
+        <div class="container">
+            <section id="abstract" class="section">
+                <h2><i class="fas fa-file-alt"></i> Abstract</h2>
+                <div class="card">
+                    <p>Septic shock, the most severe complication of sepsis, is a life-threatening condition characterized by circulatory, cellular, and metabolic abnormalities leading to multi-organ failure. Despite advances in understanding its pathophysiology and implementation of evidence-based management protocols, mortality remains high at 30-50%. This comprehensive review synthesizes current evidence on the definition, epidemiology, pathophysiology, diagnosis, and management of septic shock, with emphasis on the latest guideline recommendations from the Surviving Sepsis Campaign. We provide a practical, protocolized approach to resuscitation, antimicrobial therapy, hemodynamic support, and adjunctive treatments to guide clinicians in optimizing patient outcomes.</p>
+                </div>
+            </section>
+
+            <section id="introduction" class="section">
+                <h2><i class="fas fa-info-circle"></i> Introduction</h2>
+                <div class="card">
+                    <p>Septic shock represents a dysregulated host response to infection that leads to profound vasodilation, endothelial dysfunction, and distributive shock. It is a medical emergency requiring rapid recognition and intervention. The complexity of its pathophysiology and the heterogeneity of patient presentations make septic shock a challenging condition to manage. This review aims to provide critical care trainees and practitioners with an up-to-date, evidence-based resource for understanding and managing septic shock, from initial presentation through ongoing ICU care.</p>
+                </div>
+            </section>
+
+            <section id="definitions" class="section">
+                <h2><i class="fas fa-book-medical"></i> Definitions</h2>
+                
+                <div class="card">
+                    <h3>Sepsis-3 Definitions (2016)</h3>
+                    <p>According to the Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3):</p>
+                    <ul>
+                        <li><strong>Sepsis:</strong> Life-threatening organ dysfunction caused by a dysregulated host response to infection</li>
+                        <li><strong>Septic Shock:</strong> A subset of sepsis with profound circulatory, cellular, and metabolic abnormalities associated with a higher risk of mortality than sepsis alone</li>
+                    </ul>
+                </div>
+
+                <h3>Clinical Criteria for Septic Shock</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Criterion</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hypotension</td>
+                            <td>Vasopressor requirement to maintain MAP ≥65 mmHg</td>
+                            <td>After adequate fluid resuscitation</td>
+                        </tr>
+                        <tr>
+                            <td>Hyperlactatemia</td>
+                            <td>Serum lactate >2 mmol/L (18 mg/dL)</td>
+                            <td>Indicator of cellular stress</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="epidemiology" class="section">
+                <h2><i class="fas fa-chart-line"></i> Epidemiology</h2>
+
+                <div class="card">
+                    <h3>Incidence and Burden</h3>
+                    <p>Sepsis and septic shock represent a significant global health burden with an estimated 48.9 million cases annually worldwide, resulting in approximately 11 million deaths. In the United States, sepsis affects approximately 1.7 million adults annually, with about 270,000 deaths. The incidence of sepsis appears to be increasing, likely due to an aging population with more comorbidities, increased recognition, and improved diagnostic capabilities.</p>
+                </div>
+
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>Mortality Rates</h4>
+                        <p>Hospital mortality for septic shock remains between 30-50%, with higher rates in elderly patients, those with immunosuppression, and those with underlying comorbidities.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Risk Factors</h4>
+                        <p>Advanced age, immunosuppression, chronic diseases (COPD, diabetes, CKD), malnutrition, and recent invasive procedures or hospitalization.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Economic Impact</h4>
+                        <p>Sepsis is the most expensive condition treated in US hospitals, costing more than $24 billion annually, with average hospital costs exceeding $18,000 per case.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pathophysiology" class="section">
+                <h2><i class="fas fa-lungs"></i> Pathophysiology</h2>
+
+                <div class="card">
+                    <p>Septic shock results from a complex interplay between pathogens and the host immune response, leading to widespread inflammation, endothelial dysfunction, coagulation abnormalities, and impaired tissue oxygenation.</p>
+                </div>
+
+                <h3>Key Pathophysiological Mechanisms</h3>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>Immune Dysregulation</h4>
+                        <p>Pathogen-associated molecular patterns (PAMPs) and damage-associated molecular patterns (DAMPs) trigger an excessive inflammatory response through pattern recognition receptors (PRRs), leading to a cytokine storm.</p>
+                    </div>
+
+                    <div class="grid-item">
+                        <h4>Vasodilation</h4>
+                        <p>Inflammatory mediators induce expression of inducible nitric oxide synthase (iNOS), resulting in excessive nitric oxide (NO) production and profound vasodilation.</p>
+                    </div>
+
+                    <div class="grid-item">
+                        <h4>Endothelial Dysfunction</h4>
+                        <p>Increased vascular permeability leads to capillary leak syndrome, with fluid shifting from intravascular to interstitial spaces, exacerbating hypovolemia.</p>
+                    </div>
+
+                    <div class="grid-item">
+                        <h4>Myocardial Depression</h4>
+                        <p>Approximately 50-60% of patients develop septic cardiomyopathy characterized by biventricular dilation and reduced ejection fraction.</p>
+                    </div>
+                </div>
+
+                <div class="figure">
+                    <img src="images/pathophysiology.png" alt="Pathophysiology of septic shock diagram">
+                    <figcaption>Figure 1: Key pathophysiological mechanisms in septic shock</figcaption>
+                </div>
+            </section>
+
+            <section id="diagnosis" class="section">
+                <h2><i class="fas fa-diagnoses"></i> Diagnosis and Clinical Presentation</h2>
+
+                <div class="card">
+                    <h3>Clinical Assessment</h3>
+                    <p>Early recognition of septic shock is critical. Clinical assessment should focus on identifying signs of infection and organ dysfunction, including altered mental status, tachypnea, tachycardia, hypotension, cold extremities, mottled skin, and decreased urine output.</p>
+                </div>
+
+                <h3>Diagnostic Criteria and Tools</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tool</th>
+                            <th>Components</th>
+                            <th>Utility</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>qSOFA</td>
+                            <td>Altered mentation (GCS<15), SBP ≤100 mmHg, RR ≥22/min</td>
+                            <td>Rapid bedside screening for patients with suspected infection</td>
+                        </tr>
+                        <tr>
+                            <td>SOFA Score</td>
+                            <td>Assessment of 6 organ systems (respiration, coagulation, liver, cardiovascular, CNS, renal)</td>
+                            <td>Quantifies organ dysfunction; ΔSOFA ≥2 suggests sepsis</td>
+                        </tr>
+                        <tr>
+                            <td>Lactate</td>
+                            <td>Serum lactate measurement</td>
+                            <td>Marker of tissue hypoperfusion; >2 mmol/L indicates increased mortality risk</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Diagnostic Tests</h3>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>Microbiologic Studies</h4>
+                        <p>Blood cultures (at least 2 sets), urine culture, respiratory samples, wound cultures, and other appropriate specimens based on suspected source.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Laboratory Tests</h4>
+                        <p>CBC with differential, comprehensive metabolic panel, coagulation studies, arterial blood gas, procalcitonin, CRP, lactate.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Imaging</h4>
+                        <p>Chest X-ray, ultrasound (cardiac, pulmonary, abdominal), CT scans as indicated to identify infection source.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="management" class="section">
+                <h2><i class="fas fa-stethoscope"></i> Management</h2>
+
+                <div class="card">
+                    <h3>Surviving Sepsis Campaign Bundle (2021)</h3>
+                    <p>The Hour-1 Bundle emphasizes immediate actions to be begun within the first hour of recognition:</p>
+                    <ol>
+                        <li>Measure lactate level</li>
+                        <li>Obtain blood cultures before administering antibiotics</li>
+                        <li>Administer broad-spectrum antibiotics</li>
+                        <li>Begin rapid administration of 30 mL/kg crystalloid for hypotension or lactate ≥4 mmol/L</li>
+                        <li>Apply vasopressors if hypotensive during or after fluid resuscitation to maintain MAP ≥65 mm Hg</li>
+                    </ol>
+                </div>
+
+                <h3>Antibiotic Therapy</h3>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>Timing</h4>
+                        <p>Administer appropriate intravenous antibiotics as soon as possible, ideally within 1 hour of recognition of septic shock.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Selection</h4>
+                        <p>Choose broad-spectrum empiric therapy based on suspected source, local antibiogram, patient risk factors, and immune status.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>De-escalation</h4>
+                        <p>Reassess antibiotic regimen daily for potential de-escalation based on culture results and clinical response.</p>
+                    </div>
+                </div>
+
+                <h3>Hemodynamic Support</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Intervention</th>
+                            <th>Recommendation</th>
+                            <th>Evidence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Fluid Resuscitation</td>
+                            <td>30 mL/kg crystalloid initially; further fluids based on dynamic assessment of fluid responsiveness</td>
+                            <td>Strong recommendation, moderate quality evidence</td>
+                        </tr>
+                        <tr>
+                            <td>Vasopressors</td>
+                            <td>Norepinephrine as first-line agent; target MAP 65-70 mmHg</td>
+                            <td>Strong recommendation, moderate quality evidence</td>
+                        </tr>
+                        <tr>
+                            <td>Second-line Vasopressors</td>
+                            <td>Vasopressin or epinephrine may be added to norepinephrine</td>
+                            <td>Weak recommendation, moderate quality evidence</td>
+                        </tr>
+                        <tr>
+                            <td>Inotropes</td>
+                            <td>Dobutamine in patients with persistent hypoperfusion despite adequate fluid and vasopressor therapy</td>
+                            <td>Weak recommendation, low quality evidence</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Adjunctive Therapies</h3>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>Corticosteroids</h4>
+                        <p>Consider IV hydrocortisone (200 mg/day) in adults with septic shock requiring ongoing vasopressor therapy.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Blood Products</h4>
+                        <p>Use restrictive transfusion strategy (transfuse when Hb <7 g/dL) in absence of myocardial ischemia, severe hypoxemia, or acute hemorrhage.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Glycemic Control</h4>
+                        <p>Implement protocol for insulin therapy targeting blood glucose ≤180 mg/dL; avoid hypoglycemia.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="outcomes" class="section">
+                <h2><i class="fas fa-procedures"></i> Outcomes and Prognosis</h2>
+
+                <div class="card">
+                    <p>Despite advances in management, mortality from septic shock remains high. Prognosis depends on numerous factors including patient age, comorbidities, source of infection, timeliness of intervention, and development of complications.</p>
+                </div>
+
+                <h3>Factors Associated with Poor Outcomes</h3>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>Clinical Factors</h4>
+                        <p>Advanced age, immunosuppression, comorbidities, delayed antibiotic administration, high lactate levels, and multi-organ failure.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Laboratory Markers</h4>
+                        <p>Persistent hyperlactatemia, elevated procalcitonin, coagulation abnormalities, and renal/hepatic dysfunction.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Scoring Systems</h4>
+                        <p>High SOFA, APACHE II, and SAPS II scores are associated with increased mortality.</p>
+                    </div>
+                </div>
+
+                <h3>Long-Term Consequences</h3>
+                <div class="card">
+                    <p>Survivors of septic shock often experience significant long-term physical, cognitive, and psychological impairments collectively known as post-intensive care syndrome (PICS). Common issues include muscle weakness, fatigue, cognitive dysfunction, anxiety, depression, and post-traumatic stress disorder.</p>
+                </div>
+            </section>
+
+            <section id="references" class="section">
+                <h2><i class="fas fa-book"></i> References</h2>
+                
+                <ol class="reference-list">
+                    <li>Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021. Crit Care Med. 2021;49(11):e1063-e1143. doi:10.1097/CCM.0000000000005337</li>
+                    <li>Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016;315(8):801-810. doi:10.1001/jama.2016.0287</li>
+                    <li>Rhodes A, Evans LE, Alhazzani W, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock: 2016. Intensive Care Med. 2017;43(3):304-377. doi:10.1007/s00134-017-4683-6</li>
+                    <li>Angus DC, van der Poll T. Severe sepsis and septic shock. N Engl J Med. 2013;369(9):840-851. doi:10.1056/NEJMra1208623</li>
+                    <li>De Backer D, Biston P, Devriendt J, et al. Comparison of dopamine and norepinephrine in the treatment of shock. N Engl J Med. 2010;362(9):779-789. doi:10.1056/NEJMoa0907118</li>
+                    <li>Annane D, Renault A, Brun-Buisson C, et al. Hydrocortisone plus Fludrocortisone for Adults with Septic Shock. N Engl J Med. 2018;378(9):809-818. doi:10.1056/NEJMoa1705716</li>
+                    <li>Venkatesh B, Finfer S, Cohen J, et al. Adjunctive Glucocorticoid Therapy in Patients with Septic Shock. N Engl J Med. 2018;378(9):797-808. doi:10.1056/NEJMoa1705835</li>
+                    <li>Rhee C, Jones TM, Hamad Y, et al. Prevalence, Underlying Causes, and Preventability of Sepsis-Associated Mortality in US Acute Care Hospitals. JAMA Netw Open. 2019;2(2):e187571. doi:10.1001/jamanetworkopen.2018.7571</li>
+                </ol>
+            </section>
+
+            <!-- TEMPLATE GUIDE SECTION -->
+            <section id="template-guide" class="section">
+                <h2><i class="fas fa-cogs"></i> Template Usage Guide</h2>
+                
+                <div class="template-note">
+                    <p><strong>Note:</strong> This HTML file is designed as a reusable template for creating medical review articles. Below are instructions for adapting it to other topics.</p>
+                </div>
+
+                <div class="card">
+                    <h3>How to Customize This Template</h3>
+                    <ol>
+                        <li><strong>Update Metadata:</strong> Change the &lt;title&gt;, header content, and meta description</li>
+                        <li><strong>Modify Content:</strong> Replace section content while maintaining the structure</li>
+                        <li><strong>Update Navigation:</strong> Adjust the navigation links to match your sections</li>
+                        <li><strong>Customize References:</strong> Replace with topic-appropriate references</li>
+                        <li><strong>Adjust Styling:</strong> Modify CSS variables at the top of the style section to change colors</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <h3>Example: Converting to "Acute Myocardial Infarction" Review</h3>
+                    <p>To create a review on Acute Myocardial Infarction:</p>
+                    <ol>
+                        <li>Change title to "Acute Myocardial Infarction: A Comprehensive Review"</li>
+                        <li>Update section headings (Pathophysiology, Diagnosis, Management, etc.)</li>
+                        <li>Replace content with MI-specific information</li>
+                        <li>Update references with cardiology guidelines and landmark trials</li>
+                        <li>Modify the color scheme by changing CSS variables (e.g., --accent: #c0392b;)</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <h3>GitHub Pages Deployment</h3>
+                    <p>To deploy this page on GitHub Pages:</p>
+                    <ol>
+                        <li>Create a new GitHub repository</li>
+                        <li>Upload this index.html file (and any image assets)</li>
+                        <li>Go to Repository Settings → Pages → Select "main" branch as source</li>
+                        <li>Your site will be published at https://[username].github.io/[repository-name]</li>
+                    </ol>
+                </div>
+            </section>
+        </div>
+
+        <aside>
+            <h3>Key Points</h3>
+            <ul class="key-points">
+                <li>Septic shock is a medical emergency with mortality rates of 30-50%</li>
+                <li>Early recognition and intervention are critical for survival</li>
+                <li>The Sepsis-3 criteria define septic shock as persisting hypotension requiring vasopressors and serum lactate >2 mmol/L despite adequate fluid resuscitation</li>
+                <li>Antibiotics should be administered within 1 hour of recognition</li>
+                <li>Norepinephrine is the first-line vasopressor</li>
+                <li>Lung-protective ventilation is recommended for patients with ARDS</li>
+                <li>Source control is essential when appropriate</li>
+                <li>Consider corticosteroids in refractory shock</li>
+            </ul>
+
+            <h3>Quick Management Guide</h3>
+            <div class="card">
+                <h4>First Hour</h4>
+                <ul>
+                    <li>Measure lactate</li>
+                    <li>Obtain blood cultures</li>
+                    <li>Administer broad-spectrum antibiotics</li>
+                    <li>Fluid resuscitate with 30 mL/kg crystalloid</li>
+                    <li>Start vasopressors if hypotensive</li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 Septic Shock Review | For Medical Education Purposes</p>
+            <p>This content is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+            <p>Disclaimer: This resource is intended for educational purposes only. Always follow your institution's protocols and consult current guidelines when treating patients.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle mobile navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const tocToggle = document.querySelector('.toc-toggle');
+            const mainNav = document.getElementById('main-nav');
+            
+            if (tocToggle && mainNav) {
+                tocToggle.addEventListener('click', function() {
+                    const expanded = this.getAttribute('aria-expanded') === 'true';
+                    this.setAttribute('aria-expanded', !expanded);
+                    mainNav.classList.toggle('show');
+                });
+            }
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile nav after selection
+                        if (mainNav.classList.contains('show')) {
+                            mainNav.classList.remove('show');
+                            tocToggle.setAttribute('aria-expanded', 'false');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- Font Awesome Kit (for icons) -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>
